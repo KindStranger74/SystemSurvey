@@ -34,5 +34,8 @@ public class NeutrinoTooltipPatch {
 		TooltipMakerAPI tooltip = (TooltipMakerAPI) context.getArg(0);
 		tooltip.addPara("This system is %s: false readings are filtered out here.", 10f,
 				Misc.getPositiveHighlightColor(), "fully surveyed");
+		tooltip.addPara("Readings from objects you have %s, and from fleets on your sensors, are marked with "
+				+ "their map icon. Point at a marker to see what it is. An unmarked reading is something you "
+				+ "have not found yet.", 10f, Misc.getHighlightColor(), "identified");
 	}
 }

@@ -2,7 +2,10 @@
 
 Active Sensor Burst scans the objects around the player fleet. Scanning a star system fills a progress bar; at 100%
 the system's theme is revealed, the remaining loot is listed in a survey intel entry, and the player earns experience.
-In a fully surveyed system the Neutrino Detector shows no false readings (PatchLib patch on the vanilla ability).
+In a fully surveyed system the Neutrino Detector shows no false readings, and each reading from an identified object
+(or a fleet on sensors) gets a small marker with its map icon outside the ring (PatchLib patches on the vanilla ability).
+Pointing at a marker names the object and says what it is (for example "Station, Tri-Tachyon - identified"). A
+reading without a marker is an object not yet found or an unseen fleet.
 
 - Build and deploy: `bash build.sh` (`--no-deploy` to build only). Depends on PatchLib.
 - Live checks: `native-smoke/live`, groups `survey`, `neutrino` and `surveydata`.
