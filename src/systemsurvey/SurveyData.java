@@ -112,7 +112,27 @@ public class SurveyData {
 	}
 
 	public static boolean isComplete(StarSystemAPI system) {
-		return system.getMemoryWithoutUpdate().getBoolean(COMPLETE_FLAG);
+		return isCharted(system) || system.getMemoryWithoutUpdate().getBoolean(COMPLETE_FLAG);
+	}
+
+	/** Core world systems are charted space: surveyed from the start, with no XP, intel or survey data. */
+	public static boolean isCharted(StarSystemAPI system) {
+		return system.hasTag(Tags.THEME_CORE);
+	}
+
+	/**
+	 * Marks every charted system fully surveyed: the complete flag (for rules.csv) and every scannable object.
+	 * Silent; run on every load so new games, old saves and late-added core systems all agree.
+	 */
+	public static void markChartedSystems() {
+		for (StarSystemAPI system : Global.getSector().getStarSystems()) {
+			if (!isCharted(system)) continue;
+			system.getMemoryWithoutUpdate().set(COMPLETE_FLAG, true);
+			Set<String> scanned = getScanned(system);
+			for (SectorEntityToken e : getScannables(system)) {
+				scanned.add(e.getId());
+			}
+		}
 	}
 
 	public static Progress getProgress(StarSystemAPI system) {

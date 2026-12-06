@@ -128,8 +128,9 @@ Rejected: averaging the planet classes. A system with one Class V world and four
 Class II, which hides the one fact that matters.
 
 **Core worlds.** Systems tagged `theme_core` (`Tags.THEME_CORE`, also `_populated` / `_unpopulated`) are charted
-space; they give **no** survey data, though the survey still completes with its theme, loot and XP as today.
-Every other system gives at least Class I. *(Open question, see the end.)*
+space: they **start fully surveyed**. `SurveyData.isComplete()` is true for them, and `markChartedSystems()` sets
+`$systemsurvey_complete` and marks every object scanned on each game load (new games and old saves alike). They give
+no XP, no intel and no survey data. Every other system gives at least Class I.
 
 The class is computed **once, when the survey completes**, and stored. It does not change later if a planet is
 colonized or decivilized.
@@ -278,7 +279,7 @@ Live checks in `native-smoke/live` (same runner, same RAM workaround as today):
 **New `surveydata` group**
 - Commodity specs: each `systemsurvey_data_N` exists, has demand class `survey_data`, name "Class N System Survey
   Data", and base price 1000 / 3000 / 5000 / 10000 / 30000 (the loader-derived price, so a CSV mistake shows).
-- Core world: pick a `theme_core` system, complete it, expect no survey data and a working intel.
+- Core world: pick a `theme_core` system, expect it already complete at 100% with no intel; a scan there grants nothing.
 - Distribution (report, not pass/fail): count the class every non-core system in the sector would get, next to
   vanilla's class for every eligible planet, and write both to the check notes. Expect Class V systems to be rare
   (a few percent) and most systems Class I–II; if not, revisit section 2 before release.
