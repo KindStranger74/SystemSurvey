@@ -55,7 +55,7 @@ public class SurveyTracker implements EveryFrameScript {
 
 	public static float getScanRadius(CampaignFleetAPI fleet) {
 		float sensor = fleet.getSensorRangeMod().computeEffective(fleet.getSensorStrength());
-		return sensor * SurveyData.getFloat("systemsurvey_scanRangeMult", 1.5f);
+		return sensor * SurveyData.getFloat("systemsurvey_scanRangeMult", 1f);
 	}
 
 	public static void scan(CampaignFleetAPI fleet, StarSystemAPI system) {

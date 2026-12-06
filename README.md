@@ -70,7 +70,7 @@ All in `data/config/settings.json`:
 
 | Setting | Default | What it does |
 |---|---|---|
-| `systemsurvey_scanRangeMult` | 1.5 | Scan radius, as a multiple of your fleet's sensor range during the burst |
+| `systemsurvey_scanRangeMult` | 1 | Scan radius, as a multiple of your fleet's sensor range during the burst |
 | `systemsurvey_pointsRequired` | 10 | Scan points a full survey needs (planet 2, star 1, jump point 1, salvage or station 3, stable location 1, other objects 2). A system with fewer points needs all of them |
 | `systemsurvey_xpPerPoint` | 250 | Experience per scan point in the whole system |
 | `systemsurvey_showHud` | true | Show the survey bar on the campaign screen |

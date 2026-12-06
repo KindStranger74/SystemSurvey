@@ -1,7 +1,7 @@
 {
 	# System Survey
 	# scan radius of one Active Sensor Burst = fleet sensor range (with the burst bonus) times this
-	"systemsurvey_scanRangeMult":1.5,
+	"systemsurvey_scanRangeMult":1,
 	# scan points a full survey needs (planet 2, star 1, jump point 1, salvage or station 3, stable location 1,
 	# other objects 2); a system with fewer points needs all of them
 	"systemsurvey_pointsRequired":10,
